@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrueCouple – Stay close, even when apart</title>
+<meta name="description" content="TrueCouple lets two connected partners share live location, battery level and online status. Both sides agree before anything is shared.">
+<meta name="theme-color" content="#1c1446">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1c1446; --ink2:#2b2064; --paper:#f5f2ff; --rose:#ff5d84; --peach:#ffb48a; --mint:#4fe3ae; --text:#2a2350; --muted:#6b6590;
+  --head:'Bricolage Grotesque','Hind Siliguri',system-ui,sans-serif;
+  --body:'DM Sans','Hind Siliguri',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--text);background:var(--paper);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:var(--head);line-height:1.1;letter-spacing:-.02em}
+
+/* NAV */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .4s,box-shadow .4s}
+nav.solid{background:rgba(28,20,70,.88);backdrop-filter:blur(14px);box-shadow:0 6px 30px rgba(10,5,40,.25)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font:800 1.25rem var(--head);color:#fff}
+.logo svg{width:30px;height:30px}
+.nav-r{display:flex;align-items:center;gap:12px}
+.lang{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:7px 14px;font:600 .85rem var(--body);cursor:pointer;transition:background .25s}
+.lang:hover{background:rgba(255,255,255,.22)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:99px;font:700 1rem var(--head);border:0;cursor:pointer;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.btn svg{width:20px;height:20px}
+.btn-main{background:linear-gradient(135deg,var(--rose),var(--peach));color:#2b0f26;box-shadow:0 10px 30px rgba(255,93,132,.4)}
+.btn-main:hover{transform:translateY(-3px);box-shadow:0 16px 38px rgba(255,93,132,.55)}
+.btn-main:active{transform:translateY(0) scale(.98)}
+.btn-sm{padding:9px 18px;font-size:.9rem}
+
+/* HERO */
+.hero{position:relative;background:radial-gradient(900px 500px at 80% 20%,#4a2f9e 0%,transparent 60%),radial-gradient(700px 500px at 0% 100%,#7b2b73 0%,transparent 55%),var(--ink);color:#fff;padding:130px 0 90px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,6vw,4.6rem);font-weight:800}
+.hero h1 .l{display:block;opacity:0;transform:translateY(30px);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 .l:nth-child(2){animation-delay:.18s;color:var(--peach)}
+.hero p.sub{margin:24px 0 34px;font-size:1.15rem;max-width:30em;color:#d8d2f5;opacity:0;animation:rise .9s .4s cubic-bezier(.2,.8,.2,1) forwards}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;opacity:0;animation:rise .9s .55s cubic-bezier(.2,.8,.2,1) forwards}
+.hero .cta small{color:#b9b1e6;font-size:.88rem}
+@keyframes rise{to{opacity:1;transform:none}}
+.glow{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;animation:drift 12s ease-in-out infinite alternate}
+.g1{width:260px;height:260px;background:var(--rose);top:8%;left:-80px}
+.g2{width:220px;height:220px;background:#6f55ff;bottom:-60px;right:10%;animation-delay:-5s}
+@keyframes drift{to{transform:translate(40px,-30px) scale(1.15)}}
+
+/* PHONE */
+.phone-w{position:relative;display:flex;justify-content:center;opacity:0;animation:rise 1.1s .3s cubic-bezier(.2,.8,.2,1) forwards}
+.phone{position:relative;width:292px;aspect-ratio:292/590;border-radius:44px;background:#0f0a2c;padding:11px;box-shadow:0 40px 80px rgba(8,3,35,.6),inset 0 0 0 2px #3b2f7a;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+.screen{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:#e9e4ff}
+.screen svg.map{position:absolute;inset:0;width:100%;height:100%}
+.notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:84px;height:22px;background:#0f0a2c;border-radius:99px;z-index:4}
+.chip{position:absolute;left:12px;right:12px;background:#fff;border-radius:18px;padding:10px 12px;display:flex;align-items:center;gap:10px;box-shadow:0 10px 24px rgba(40,25,110,.22);z-index:3;color:var(--text)}
+.chip.a{top:44px}.chip.b{bottom:18px}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 .9rem var(--head);flex:none}
+.av.m{background:#5a7bff}.av.f{background:var(--rose)}
+.chip b{display:block;font:700 .82rem var(--head);line-height:1.2}
+.chip span{font-size:.7rem;color:var(--muted)}
+.st{margin-left:auto;text-align:right;font-size:.7rem;font-weight:600}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
+.on{background:var(--mint);box-shadow:0 0 0 0 rgba(79,227,174,.7);animation:ping 1.8s infinite}
+.off{background:#b4aed6}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(79,227,174,0)}100%{box-shadow:0 0 0 0 rgba(79,227,174,0)}}
+.bat{display:inline-block;width:26px;height:11px;border:1.5px solid #7c76a8;border-radius:3px;position:relative;vertical-align:-1px;margin-left:4px}
+.bat i{position:absolute;inset:1px;border-radius:1px;background:var(--mint);transform-origin:left;animation:drain 6s ease-in-out infinite alternate}
+.bat.lo i{background:var(--rose);width:40%;animation:none}
+.bat::after{content:"";position:absolute;right:-4px;top:2px;width:2px;height:4px;background:#7c76a8;border-radius:0 2px 2px 0}
+@keyframes drain{from{transform:scaleX(1)}to{transform:scaleX(.8)}}
+.pulse-r{animation:ring 2.4s ease-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes ring{0%{transform:scale(.4);opacity:.7}100%{transform:scale(2.6);opacity:0}}
+
+
+/* NOTIFICATION + ACTIVITY */
+.nt{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.96);color:var(--text);border-radius:18px;padding:10px 12px;box-shadow:0 14px 30px rgba(20,10,70,.3)}
+.tci{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--rose),var(--peach));display:grid;place-items:center;flex:none}
+.tci svg{width:20px;height:20px}
+.ntx{min-width:0;flex:1;line-height:1.25}
+.ntx small{display:block;font-size:.62rem;color:var(--muted);font-weight:600}
+.ntx b{display:flex;align-items:center;gap:4px;font:700 .68rem var(--head);flex-wrap:nowrap;white-space:nowrap}
+.ntx b svg{width:14px;height:14px;flex:none}
+.nt>em{margin-left:auto;font-size:.62rem;color:var(--muted);font-style:normal;align-self:flex-start}
+.nstack{position:relative;height:58px}
+.nstack .nt{position:absolute;inset:0 0 auto 0;opacity:0}
+.nstack .s1{animation:n1 14s infinite}
+.nstack .s2{animation:n2 14s infinite}
+.nstack .s3{animation:n3 14s infinite}
+@keyframes n1{0%,12%{opacity:0;transform:translateY(-26px) scale(.95)}16%,35%{opacity:1;transform:none}38%,100%{opacity:0;transform:translateY(8px) scale(.97)}}
+@keyframes n2{0%,36%{opacity:0;transform:translateY(-14px) scale(.97)}40%,56%{opacity:1;transform:none}59%,100%{opacity:0;transform:translateY(8px) scale(.97)}}
+@keyframes n3{0%,57%{opacity:0;transform:translateY(-14px) scale(.97)}61%,86%{opacity:1;transform:none}89%,100%{opacity:0;transform:translateY(8px) scale(.97)}}
+.hero-nt{position:absolute;z-index:6;top:96px;left:-34px;width:262px}
+.mini-nt{max-width:340px;margin-top:22px}
+.act{background:#fff}
+.act .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:center}
+.act .title{margin-bottom:0}
+.act .tip{margin-top:22px;font-size:.92rem;color:var(--muted);border-left:4px solid var(--mint);padding-left:14px}
+.duo{display:flex;gap:12px;justify-content:center;align-items:center}
+.mini{width:240px;aspect-ratio:240/480;border-radius:34px;background:#0f0a2c;padding:8px;box-shadow:0 30px 60px rgba(28,20,70,.35);flex:none}
+.ms{height:100%;border-radius:27px;overflow:hidden;position:relative}
+.ms.l{background:linear-gradient(160deg,#dfe7ff,#f3dcff)}
+.ms.r{background:linear-gradient(170deg,#2b2064,#6a2f86 70%,#c0508a)}
+.who{position:absolute;top:34px;left:0;right:0;text-align:center;font:700 .78rem var(--head)}
+.ms.r .who{color:#fff;top:38px;font-size:2.1rem;font-weight:500}
+.ms.r .who small{display:block;font:500 .72rem var(--body);opacity:.8}
+.rn{position:absolute;top:104px;left:8px;right:8px;height:44px}
+.rn .nt{padding:8px;gap:7px;border-radius:14px}
+.rn .tci{width:24px;height:24px;border-radius:8px}
+.rn .tci svg{width:14px;height:14px}
+.rn .ntx small{font-size:.5rem}
+.rn .ntx b{font-size:.56rem;gap:3px}
+.rn .ntx b svg{width:12px;height:12px}
+.rn .nt>em{display:none}
+.grid4{position:absolute;top:74px;left:16px;right:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px 10px}
+.ap{aspect-ratio:1;border-radius:15px;display:grid;place-items:center;position:relative}
+.ap svg{width:60%;height:60%}
+.ap.m,.ap.w{background:#fff;box-shadow:0 6px 14px rgba(90,75,216,.25)}
+.ap.m{animation:tm 14s infinite}.ap.w{animation:tw 14s infinite}
+.ap.m::after,.ap.w::after{content:"";position:absolute;inset:-4px;border-radius:19px;border:2px solid #6c63ff;opacity:0}
+.ap.m::after{animation:rm 14s infinite}.ap.w::after{animation:rw 14s infinite}
+@keyframes tm{0%,6%{transform:scale(1)}8%{transform:scale(.86)}10.5%,100%{transform:scale(1)}}
+@keyframes tw{0%,52%{transform:scale(1)}54.5%{transform:scale(.86)}57%,100%{transform:scale(1)}}
+@keyframes rm{0%,6%{opacity:0;transform:scale(.8)}8%{opacity:1;transform:scale(1)}12%,100%{opacity:0;transform:scale(1.4)}}
+@keyframes rw{0%,52%{opacity:0;transform:scale(.8)}54.5%{opacity:1;transform:scale(1)}58.5%,100%{opacity:0;transform:scale(1.4)}}
+.chat{position:absolute;inset:0;background:#fff;opacity:0;display:flex;flex-direction:column;padding:34px 12px 12px;gap:8px}
+.chat.cm{transform-origin:20% 36%;animation:ocm 14s infinite}
+.chat.cw{transform-origin:50% 36%;animation:ocw 14s infinite;background:#eaf7ee}
+@keyframes ocm{0%,9%{opacity:0;transform:scale(.3)}13%,34%{opacity:1;transform:scale(1)}38%,100%{opacity:0;transform:scale(.3)}}
+@keyframes ocw{0%,56%{opacity:0;transform:scale(.3)}60%,85%{opacity:1;transform:scale(1)}89%,100%{opacity:0;transform:scale(.3)}}
+.chat .h{display:flex;align-items:center;gap:8px;font:700 .75rem var(--head);padding-bottom:8px;border-bottom:1px solid rgba(0,0,0,.08)}
+.chat .h svg{width:22px;height:22px}
+.bub{max-width:75%;padding:7px 10px;border-radius:14px;font-size:.68rem;line-height:1.3}
+.cm .bub.a{background:#eef0ff;align-self:flex-start}.cm .bub.b{background:linear-gradient(135deg,#6c63ff,#a24dff);color:#fff;align-self:flex-end}
+.cw .bub.a{background:#fff;align-self:flex-start}.cw .bub.b{background:#d9fdd3;align-self:flex-end}
+.link{position:relative;width:40px;height:2px;background:repeating-linear-gradient(90deg,var(--rose) 0 6px,transparent 6px 12px);flex:none}
+.link i{position:absolute;top:-5px;left:0;width:12px;height:12px;border-radius:50%;background:var(--rose);box-shadow:0 0 12px var(--rose);opacity:0;animation:tr 14s infinite}
+@keyframes tr{0%,13%{left:0;opacity:0}14%{left:0;opacity:1}19%{left:calc(100% - 12px);opacity:1}20%,37%{left:0;opacity:0}38%{left:0;opacity:1}43%{left:calc(100% - 12px);opacity:1}44%,58%{left:0;opacity:0}59%{left:0;opacity:1}64%{left:calc(100% - 12px);opacity:1}65%,100%{left:0;opacity:0}}
+.f.big.wide{grid-column:span 6}
+
+/* SECTIONS */
+section{padding:100px 0}
+.title{max-width:640px;margin-bottom:56px}
+.title h2{font-size:clamp(2rem,4.4vw,3.1rem);font-weight:800;color:var(--ink)}
+.title p{margin-top:16px;color:var(--muted);font-size:1.08rem}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* FEATURES: one wide + rows */
+.feat{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.f{background:#fff;border-radius:26px;padding:30px;box-shadow:0 2px 0 rgba(43,32,100,.06);transition:transform .35s,box-shadow .35s}
+.f:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(43,32,100,.12)}
+.f h3{font-size:1.35rem;color:var(--ink);margin:18px 0 8px}
+.f p{color:var(--muted);font-size:.98rem}
+.f .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center}
+.f .ic svg{width:26px;height:26px}
+.f.w3{grid-column:span 3}.f.w2{grid-column:span 2}
+.f.big{background:var(--ink);color:#fff;grid-column:span 4}
+.f.big h3{color:#fff;font-size:1.7rem}.f.big p{color:#cfc8f3}
+.c1{background:#ffe1ea;color:var(--rose)}.c2{background:#d6f8ea;color:#1fa877}.c3{background:#e3e0ff;color:#5a4bd8}.c4{background:#ffe9d9;color:#e8803f}
+.f.big .ic{background:rgba(255,255,255,.12);color:var(--peach)}
+
+/* STEPS */
+.steps-sec{background:#fff}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;position:relative}
+.steps::before{content:"";position:absolute;top:34px;left:12%;right:12%;height:3px;background:repeating-linear-gradient(90deg,var(--rose) 0 10px,transparent 10px 20px);opacity:.5}
+.step{text-align:center;position:relative}
+.step .n{width:68px;height:68px;margin:0 auto 20px;border-radius:50%;background:linear-gradient(135deg,var(--rose),var(--peach));color:#2b0f26;display:grid;place-items:center;font:800 1.5rem var(--head);box-shadow:0 10px 24px rgba(255,93,132,.35)}
+.step h3{font-size:1.3rem;color:var(--ink);margin-bottom:8px}
+.step p{color:var(--muted);max-width:18em;margin:0 auto}
+
+/* PRIVACY */
+.priv{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.priv .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.priv h2{font-size:clamp(2rem,4.2vw,3rem);font-weight:800}
+.priv .lead{margin-top:16px;color:#cfc8f3;font-size:1.08rem}
+.shield{display:flex;justify-content:center}
+.shield svg{width:min(260px,70%);filter:drop-shadow(0 20px 40px rgba(79,227,174,.25));animation:float 6s ease-in-out infinite}
+.pl{list-style:none;display:grid;gap:14px;margin-top:28px}
+.pl li{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:16px 18px;transition:background .3s,transform .3s}
+.pl li:hover{background:rgba(255,255,255,.1);transform:translateX(6px)}
+.pl svg{width:22px;height:22px;flex:none;color:var(--mint);margin-top:3px}
+.pl b{font-family:var(--head);display:block}
+.pl span{color:#cfc8f3;font-size:.95rem}
+
+/* CTA */
+.dl{background:linear-gradient(135deg,var(--rose),var(--peach));text-align:center;color:#2b0f26;position:relative;overflow:hidden}
+.dl h2{font-size:clamp(2.1rem,5vw,3.6rem);font-weight:800;max-width:14em;margin:0 auto}
+.dl p{margin:18px auto 34px;max-width:32em;font-size:1.1rem}
+.dl .btn{background:var(--ink);color:#fff;font-size:1.15rem;padding:19px 36px;box-shadow:0 14px 34px rgba(28,20,70,.35);animation:beat 2.6s ease-in-out infinite}
+.dl .btn:hover{transform:translateY(-3px) scale(1.03);animation:none}
+@keyframes beat{50%{transform:scale(1.035)}}
+.note{margin-top:22px;font-size:.88rem;opacity:.85}
+.hearts span{position:absolute;bottom:-40px;font-size:1.4rem;opacity:0;animation:up 9s linear infinite}
+@keyframes up{10%{opacity:.5}100%{transform:translateY(-480px) rotate(25deg);opacity:0}}
+
+footer{background:var(--ink);color:#a79fd8;padding:34px 0;font-size:.9rem;text-align:center}
+
+@media(max-width:900px){
+  .hero{padding-top:110px}
+  .hero .wrap,.priv .wrap{grid-template-columns:1fr}
+  .hero .wrap{text-align:center}.hero p.sub{margin-inline:auto}.hero .cta{justify-content:center}
+  .act .wrap{grid-template-columns:1fr}.hero-nt{left:-6px;width:240px}.hero-nt .ntx b{font-size:.62rem}
+  .feat{grid-template-columns:1fr}.f.w3,.f.w2,.f.big{grid-column:auto}
+  .steps{grid-template-columns:1fr}.steps::before{display:none}
+  .shield{order:-1}section{padding:76px 0}
+}
+@media(max-width:600px){.duo{zoom:.6}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .nstack .nt{animation:none!important}.nstack .s1{opacity:1}.rv,.hero h1 .l,.hero p.sub,.hero .cta,.phone-w{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="mg" x1="4" y1="2" x2="20" y2="22"><stop stop-color="#00b2ff"/><stop offset=".55" stop-color="#7a5cff"/><stop offset="1" stop-color="#ff5ea0"/></linearGradient>
+<symbol id="msg" viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.1 2 11.2c0 2.9 1.4 5.4 3.7 7.1V22l3.4-1.9c.9.3 1.9.4 2.9.4 5.5 0 10-4.1 10-9.3S17.5 2 12 2Z" fill="url(#mg)"/><path d="m5.8 14.1 3.3-5.2 2.6 2.6 4.9-2.6-3.4 5.3-2.6-2.7-4.8 2.6Z" fill="#fff"/></symbol>
+<symbol id="ht" viewBox="0 0 32 32"><path d="M16 28S3 20 3 11.5A6.5 6.5 0 0 1 16 9a6.5 6.5 0 0 1 13 2.5C29 20 16 28 16 28Z" fill="#fff"/></symbol>
+<symbol id="wa" viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.1 2 11.2c0 2.9 1.4 5.4 3.7 7.1V22l3.4-1.9c.9.3 1.9.4 2.9.4 5.5 0 10-4.1 10-9.3S17.5 2 12 2Z" fill="#25d366"/><path d="M8.6 7.6c-.5 0-1.100.600-1.100 1.500 0 2.900 3.300 6.100 6.300 6.300.9 0 1.500-.700 1.500-1.200l-1.800-1-.9.7c-1-.4-2-1.400-2.500-2.500l.7-.9-1-1.800Z" fill="#fff"/></symbol>
+<symbol id="hm" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3Z" fill="#5a4bd8"/></symbol>
+</defs></svg>
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="logo" aria-label="TrueCouple">
+      <svg viewBox="0 0 32 32" fill="none"><path d="M16 28S3 20 3 11.5A6.5 6.5 0 0 1 16 9a6.5 6.5 0 0 1 13 2.5C29 20 16 28 16 28Z" fill="url(#lg)"/><defs><linearGradient id="lg" x1="3" y1="4" x2="29" y2="28"><stop stop-color="#ff5d84"/><stop offset="1" stop-color="#ffb48a"/></linearGradient></defs></svg>
+      TrueCouple
+    </a>
+    <div class="nav-r">
+      <button class="lang" id="lang" type="button" aria-label="Change language">বাংলা</button>
+      <a class="btn btn-main btn-sm" href="truecouple.apk" download="TrueCouple.apk" data-en="Download" data-bn="ডাউনলোড">Download</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div class="wrap">
+    <div>
+      <h1>
+        <span class="l" data-en="Two phones." data-bn="দুটি ফোন।">Two phones.</span>
+        <span class="l" data-en="One connection." data-bn="একটাই সংযোগ।">One connection.</span>
+      </h1>
+      <p class="sub" data-en="TrueCouple connects you and your partner. Once you both agree, you can see each other's live location, battery level and whether the other is online." data-bn="TrueCouple আপনাকে আর আপনার সঙ্গীকে এক সুতোয় বাঁধে। দুজনে রাজি হলেই একে অপরের লাইভ লোকেশন, ব্যাটারি আর অনলাইন স্ট্যাটাস দেখতে পারবেন।">TrueCouple connects you and your partner. Once you both agree, you can see each other's live location, battery level and whether the other is online.</p>
+      <div class="cta">
+        <a class="btn btn-main" href="truecouple.apk" download="TrueCouple.apk">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
+          <span data-en="Download the app" data-bn="অ্যাপ ডাউনলোড করুন">Download the app</span>
+        </a>
+        <small data-en="Free · Android (APK)" data-bn="ফ্রি · অ্যান্ড্রয়েড (APK)">Free · Android (APK)</small>
+      </div>
+    </div>
+
+    <div class="phone-w">
+      <div class="nstack hero-nt"><div class="nt s1"><div class="tci"><svg><use href="#ht"/></svg></div><div class="ntx"><small>TrueCouple</small><b><span data-en="Nusrat is online" data-bn="Nusrat অনলাইনে আছে">Nusrat is online</span> (<span data-en="Messenger" data-bn="Messenger">Messenger</span> <svg><use href="#msg"/></svg>)</b></div><em data-en="now" data-bn="এখন">now</em></div><div class="nt s2"><div class="tci"><svg><use href="#ht"/></svg></div><div class="ntx"><small>TrueCouple</small><b><span data-en="Nusrat is online" data-bn="Nusrat অনলাইনে আছে">Nusrat is online</span> (<span data-en="Home Screen" data-bn="হোম স্ক্রিন">Home Screen</span> <svg><use href="#hm"/></svg>)</b></div><em data-en="now" data-bn="এখন">now</em></div><div class="nt s3"><div class="tci"><svg><use href="#ht"/></svg></div><div class="ntx"><small>TrueCouple</small><b><span data-en="Nusrat is online" data-bn="Nusrat অনলাইনে আছে">Nusrat is online</span> (<span data-en="WhatsApp" data-bn="WhatsApp">WhatsApp</span> <svg><use href="#wa"/></svg>)</b></div><em data-en="now" data-bn="এখন">now</em></div></div>
+      <div class="phone" aria-hidden="true">
+        <div class="notch"></div>
+        <div class="screen">
+          <svg class="map" viewBox="0 0 270 568" preserveAspectRatio="xMidYMid slice">
+            <rect width="270" height="568" fill="#e9e4ff"/>
+            <path d="M-10 140C60 120 120 190 280 150" stroke="#fff" stroke-width="16" fill="none"/>
+            <path d="M40 -10C70 150 30 300 90 580" stroke="#fff" stroke-width="14" fill="none"/>
+            <path d="M-10 400C90 350 170 450 290 380" stroke="#fff" stroke-width="18" fill="none"/>
+            <path d="M210 -10C190 200 240 330 200 580" stroke="#fff" stroke-width="12" fill="none"/>
+            <rect x="110" y="215" width="70" height="60" rx="14" fill="#d4ecdf"/>
+            <rect x="12" y="450" width="60" height="70" rx="14" fill="#d4ecdf"/>
+            <path id="route1" d="M50 380C60 330 90 300 130 285S190 250 205 230" stroke="#5a7bff" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round" fill="none"/>
+            <path id="route2" d="M215 450C190 400 175 350 160 310S140 270 130 255" stroke="#ff5d84" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round" fill="none"/>
+            <circle cx="130" cy="262" r="9" fill="#ff5d84" opacity=".4" class="pulse-r"/>
+            <g>
+              <circle r="9" fill="#5a7bff" stroke="#fff" stroke-width="3">
+                <animateMotion dur="7s" repeatCount="indefinite" keyPoints="0;1;1;0" keyTimes="0;.45;.55;1" calcMode="linear"><mpath href="#route1"/></animateMotion>
+              </circle>
+              <circle r="9" fill="#ff5d84" stroke="#fff" stroke-width="3">
+                <animateMotion dur="7s" repeatCount="indefinite" keyPoints="0;1;1;0" keyTimes="0;.45;.55;1" calcMode="linear"><mpath href="#route2"/></animateMotion>
+              </circle>
+            </g>
+          </svg>
+          <div class="chip a">
+            <div class="av m">R</div>
+            <div><b>Rafi</b><span>Live location</span></div>
+            <div class="st"><i class="dot on"></i>Online<br><span class="bat"><i></i></span> 82%</div>
+          </div>
+          <div class="chip b">
+            <div class="av f">N</div>
+            <div><b>Nusrat</b><span>Home · 5 min ago</span></div>
+            <div class="st"><i class="dot off"></i>Offline<br><span class="bat lo"><i></i></span> 18%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="wrap">
+    <div class="title rv">
+      <h2 data-en="Everything you need to feel close" data-bn="কাছাকাছি থাকার সবকিছু এক জায়গায়">Everything you need to feel close</h2>
+      <p data-en="Simple tools for two people who want to know the other is safe and reachable." data-bn="যারা জানতে চান প্রিয় মানুষটা নিরাপদে আছে আর যোগাযোগের মধ্যে আছে, তাদের জন্য সহজ কিছু ফিচার।">Simple tools for two people who want to know the other is safe and reachable.</p>
+    </div>
+    <div class="feat">
+      <article class="f big wide rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10 6.5h4M12 18h.01"/></svg></div>
+        <h3 data-en="App activity" data-bn="অ্যাপ অ্যাক্টিভিটি">App activity</h3>
+        <p data-en="See which app your partner is using right now. When they open Messenger, you get a notification instantly." data-bn="সঙ্গী এই মুহূর্তে কোন অ্যাপ ব্যবহার করছেন তা দেখুন। Messenger ওপেন করলেই সাথে সাথে নোটিফিকেশন পাবেন।">See which app your partner is using right now. When they open Messenger, you get a notification instantly.</p>
+        <div class="nstack mini-nt"><div class="nt s1"><div class="tci"><svg><use href="#ht"/></svg></div><div class="ntx"><small>TrueCouple</small><b><span data-en="Nusrat is online" data-bn="Nusrat অনলাইনে আছে">Nusrat is online</span> (<span data-en="Messenger" data-bn="Messenger">Messenger</span> <svg><use href="#msg"/></svg>)</b></div><em data-en="now" data-bn="এখন">now</em></div><div class="nt s2"><div class="tci"><svg><use href="#ht"/></svg></div><div class="ntx"><small>TrueCouple</small><b><span data-en="Nusrat is online" data-bn="Nusrat অনলাইনে আছে">Nusrat is online</span> (<span data-en="Home Screen" data-bn="হোম স্ক্রিন">Home Screen</span> <svg><use href="#hm"/></svg>)</b></div><em data-en="now" data-bn="এখন">now</em></div><div class="nt s3"><div class="tci"><svg><use href="#ht"/></svg></div><div class="ntx"><small>TrueCouple</small><b><span data-en="Nusrat is online" data-bn="Nusrat অনলাইনে আছে">Nusrat is online</span> (<span data-en="WhatsApp" data-bn="WhatsApp">WhatsApp</span> <svg><use href="#wa"/></svg>)</b></div><em data-en="now" data-bn="এখন">now</em></div></div>
+      </article>
+      <article class="f w3 rv">
+        <div class="ic c1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+        <h3 data-en="Live location" data-bn="লাইভ লোকেশন">Live location</h3>
+        <p data-en="See where your partner is right now on the map, updating as they move." data-bn="আপনার সঙ্গী এখন কোথায়, ম্যাপে সরাসরি দেখুন। চলাচলের সাথে সাথে আপডেট হয়।">See where your partner is right now on the map, updating as they move.</p>
+      </article>
+      <article class="f w3 rv">
+        <div class="ic c4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3 data-en="Location history" data-bn="লোকেশন হিস্টোরি">Location history</h3>
+        <p data-en="Look back at the places visited during the day." data-bn="সারাদিনে কোথায় কোথায় যাওয়া হয়েছে, পেছনে ফিরে দেখুন।">Look back at the places visited during the day.</p>
+      </article>
+      <article class="f w3 rv">
+        <div class="ic c2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="17" height="10" rx="2.5"/><path d="M22 11v2M6 10v4M10 10v4"/></svg></div>
+        <h3 data-en="Battery level" data-bn="ব্যাটারি পার্সেন্টেজ">Battery level</h3>
+        <p data-en="Know when the phone is about to die, so you never worry about an unanswered call." data-bn="ফোন কখন বন্ধ হয়ে যেতে পারে আগেই জানুন, কল না ধরলে আর দুশ্চিন্তা নেই।">Know when the phone is about to die, so you never worry about an unanswered call.</p>
+      </article>
+      <article class="f w3 rv">
+        <div class="ic c3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/></svg></div>
+        <h3 data-en="Online or offline" data-bn="অনলাইন নাকি অফলাইন">Online or offline</h3>
+        <p data-en="See at a glance if your partner is using the app or was last seen a while ago." data-bn="এক নজরে দেখুন সঙ্গী এখন অনলাইনে আছেন নাকি কিছুক্ষণ আগে ছিলেন।">See at a glance if your partner is using the app or was last seen a while ago.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="act" id="activity">
+  <div class="wrap">
+    <div class="title rv">
+      <h2 data-en="Know the moment they're online" data-bn="উনি অনলাইনে আসলেই জানুন">Know the moment they're online</h2>
+      <p data-en="When your partner opens an app like Messenger, a TrueCouple notification tells you right away which app is in use." data-bn="সঙ্গী Messenger-এর মতো কোনো অ্যাপ ওপেন করলেই TrueCouple নোটিফিকেশনে সাথে সাথে জানতে পারবেন কোন অ্যাপ চলছে।">When your partner opens an app like Messenger, a TrueCouple notification tells you right away which app is in use.</p>
+      <p class="tip" data-en="Shared only between connected partners. Both of you can see that app activity sharing is on, and either of you can turn it off." data-bn="শুধু কানেক্টেড দুজনের মধ্যেই শেয়ার হয়। অ্যাপ অ্যাক্টিভিটি শেয়ারিং চালু আছে কিনা দুজনেই দেখতে পান, আর যেকোনো একজন চাইলে বন্ধ করতে পারেন।">Shared only between connected partners. Both of you can see that app activity sharing is on, and either of you can turn it off.</p>
+    </div>
+    <div class="duo rv" aria-hidden="true">
+      <div class="mini"><div class="ms l">
+        <div class="who">Nusrat</div>
+        <div class="grid4">
+          <div class="ap" style="background:#ffd9e2"></div><div class="ap" style="background:#d6f8ea"></div><div class="ap" style="background:#ffe9d9"></div>
+          <div class="ap m"><svg><use href="#msg"/></svg></div><div class="ap w"><svg><use href="#wa"/></svg></div><div class="ap" style="background:#cfe9ff"></div>
+        </div>
+        <div class="chat cm"><div class="h"><svg><use href="#msg"/></svg>Messenger</div><div class="bub a">Hi</div><div class="bub b">...</div></div>
+        <div class="chat cw"><div class="h"><svg><use href="#wa"/></svg>WhatsApp</div><div class="bub a">Hi</div><div class="bub b">...</div></div>
+      </div></div>
+      <div class="link"><i></i></div>
+      <div class="mini"><div class="ms r">
+        <div class="who">9:41<small>Rafi</small></div>
+        <div class="nstack rn"><div class="nt s1"><div class="tci"><svg><use href="#ht"/></svg></div><div class="ntx"><small>TrueCouple</small><b><span data-en="Nusrat is online" data-bn="Nusrat অনলাইনে আছে">Nusrat is online</span> (<span data-en="Messenger" data-bn="Messenger">Messenger</span> <svg><use href="#msg"/></svg>)</b></div><em data-en="now" data-bn="এখন">now</em></div><div class="nt s2"><div class="tci"><svg><use href="#ht"/></svg></div><div class="ntx"><small>TrueCouple</small><b><span data-en="Nusrat is online" data-bn="Nusrat অনলাইনে আছে">Nusrat is online</span> (<span data-en="Home Screen" data-bn="হোম স্ক্রিন">Home Screen</span> <svg><use href="#hm"/></svg>)</b></div><em data-en="now" data-bn="এখন">now</em></div><div class="nt s3"><div class="tci"><svg><use href="#ht"/></svg></div><div class="ntx"><small>TrueCouple</small><b><span data-en="Nusrat is online" data-bn="Nusrat অনলাইনে আছে">Nusrat is online</span> (<span data-en="WhatsApp" data-bn="WhatsApp">WhatsApp</span> <svg><use href="#wa"/></svg>)</b></div><em data-en="now" data-bn="এখন">now</em></div></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="steps-sec" id="how">
+  <div class="wrap">
+    <div class="title rv">
+      <h2 data-en="Connected in three steps" data-bn="তিন ধাপেই কানেক্টেড">Connected in three steps</h2>
+      <p data-en="Nothing is shared until both of you say yes." data-bn="দুজনেই হ্যাঁ না বলা পর্যন্ত কিছুই শেয়ার হয় না।">Nothing is shared until both of you say yes.</p>
+    </div>
+    <div class="steps">
+      <div class="step rv"><div class="n">1</div><h3 data-en="Log in" data-bn="লগইন করুন">Log in</h3><p data-en="Both partners sign in to their own TrueCouple account." data-bn="দুজনেই নিজের TrueCouple অ্যাকাউন্টে লগইন করুন।">Both partners sign in to their own TrueCouple account.</p></div>
+      <div class="step rv"><div class="n">2</div><h3 data-en="Send a request" data-bn="রিকোয়েস্ট পাঠান">Send a request</h3><p data-en="One of you sends a connection request to the other." data-bn="একজন অপরজনকে কানেকশন রিকোয়েস্ট পাঠাবেন।">One of you sends a connection request to the other.</p></div>
+      <div class="step rv"><div class="n">3</div><h3 data-en="Accept and connect" data-bn="অ্যাকসেপ্ট করুন">Accept and connect</h3><p data-en="When the request is accepted, your two apps are linked and sharing begins." data-bn="রিকোয়েস্ট অ্যাকসেপ্ট হলেই দুজনের অ্যাপ লিংক হয়ে যাবে, শেয়ারিং শুরু।">When the request is accepted, your two apps are linked and sharing begins.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="priv" id="privacy">
+  <div class="wrap">
+    <div class="shield rv" aria-hidden="true">
+      <svg viewBox="0 0 200 230" fill="none"><path d="M100 10 20 42v62c0 52 34 94 80 116 46-22 80-64 80-116V42L100 10Z" fill="#2b2064" stroke="#4fe3ae" stroke-width="5"/><path d="M100 78c-12-16-38-8-38 12 0 20 22 36 38 48 16-12 38-28 38-48 0-20-26-28-38-12Z" fill="#ff5d84"/></svg>
+    </div>
+    <div>
+      <div class="rv">
+        <h2 data-en="Your data stays between the two of you" data-bn="আপনার ডেটা শুধু আপনাদের দুজনের মধ্যেই">Your data stays between the two of you</h2>
+        <p class="lead" data-en="We built TrueCouple around consent and protection, so both partners stay in control." data-bn="TrueCouple তৈরি হয়েছে সম্মতি আর সুরক্ষাকে সবার আগে রেখে, যাতে দুজনেরই নিয়ন্ত্রণ থাকে।">We built TrueCouple around consent and protection, so both partners stay in control.</p>
+      </div>
+      <ul class="pl">
+        <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><div><b data-en="Connection only with consent" data-bn="সম্মতি ছাড়া কানেকশন নেই">Connection only with consent</b><span data-en="A link is created only after the other person accepts your request." data-bn="অন্যজন রিকোয়েস্ট অ্যাকসেপ্ট করার পরেই লিংক তৈরি হয়।">A link is created only after the other person accepts your request.</span></div></li>
+        <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><div><b data-en="Only your partner can see it" data-bn="শুধু আপনার সঙ্গীই দেখতে পাবে">Only your partner can see it</b><span data-en="Your information is visible to your connected partner and nobody else." data-bn="আপনার তথ্য শুধু কানেক্টেড সঙ্গীই দেখতে পাবে, আর কেউ নয়।">Your information is visible to your connected partner and nobody else.</span></div></li>
+        <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><div><b data-en="Protected account and data" data-bn="সুরক্ষিত অ্যাকাউন্ট ও ডেটা">Protected account and data</b><span data-en="Secure login and protected storage keep your data safe." data-bn="নিরাপদ লগইন আর সুরক্ষিত স্টোরেজ আপনার ডেটা নিরাপদ রাখে।">Secure login and protected storage keep your data safe.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="dl" id="download">
+  <div class="hearts" aria-hidden="true"><span style="left:8%;animation-delay:0s">♥</span><span style="left:25%;animation-delay:3s">♥</span><span style="left:48%;animation-delay:6s">♥</span><span style="left:70%;animation-delay:1.5s">♥</span><span style="left:90%;animation-delay:4.5s">♥</span></div>
+  <div class="wrap" style="position:relative">
+    <h2 class="rv" data-en="Ready to stay close?" data-bn="কাছাকাছি থাকতে প্রস্তুত?">Ready to stay close?</h2>
+    <p class="rv" data-en="Download TrueCouple, ask your partner to join, and connect in a minute." data-bn="TrueCouple ডাউনলোড করুন, সঙ্গীকে জয়েন করতে বলুন, আর এক মিনিটেই কানেক্ট হয়ে যান।">Download TrueCouple, ask your partner to join, and connect in a minute.</p>
+    <a class="btn rv" href="truecouple.apk" download="TrueCouple.apk">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
+      <span data-en="Download TrueCouple.apk" data-bn="TrueCouple.apk ডাউনলোড করুন">Download TrueCouple.apk</span>
+    </a>
+    <p class="note" data-en="Android only. If asked, allow “Install unknown apps” for your browser, then open the downloaded file." data-bn="শুধু অ্যান্ড্রয়েডের জন্য। প্রয়োজন হলে ব্রাউজারের জন্য “Install unknown apps” চালু করে ডাউনলোড করা ফাইলটি ওপেন করুন।">Android only. If asked, allow “Install unknown apps” for your browser, then open the downloaded file.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© <span id="yr"></span> TrueCouple. <span data-en="Made for people who care." data-bn="যারা ভালোবাসে, তাদের জন্য।">Made for people who care.</span></div>
+</footer>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  function onScroll(){nav.classList.toggle('solid',window.scrollY>40)}
+  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+  document.getElementById('yr').textContent=new Date().getFullYear();
+
+  // reveal on scroll
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+    els.forEach(function(el,i){el.style.transitionDelay=(i%4)*90+'ms';io.observe(el)});
+  }else{els.forEach(function(el){el.classList.add('in')})}
+
+  // language toggle (English / Bangla)
+  var btn=document.getElementById('lang'),lang='en';
+  try{lang=localStorage.getItem('tc-lang')||'en'}catch(e){}
+  function apply(){
+    document.documentElement.lang=lang==='bn'?'bn':'en';
+    document.querySelectorAll('[data-en]').forEach(function(n){n.textContent=n.getAttribute('data-'+lang)});
+    btn.textContent=lang==='bn'?'English':'বাংলা';
+  }
+  btn.addEventListener('click',function(){lang=lang==='en'?'bn':'en';try{localStorage.setItem('tc-lang',lang)}catch(e){}apply()});
+  if(lang==='bn')apply();
+})();
+</script>
+</body>
+</html>
